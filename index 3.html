@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Crée de belles annonces pour Vinted, Leboncoin et autres plateformes. Gratuit, sans compte.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VENDSY">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<title>VENDSY – Vends mieux. En quelques secondes.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="w top"><a class="logo" href="#">VENDSY<i></i></a></header>
+
+<main>
+<section class="w hero">
+  <h1>Vends mieux.<br>En quelques secondes.</h1>
+  <p class="lead">Tu décris ton article, VENDSY rédige le titre et la description, et te propose un prix. Il ne reste qu'à copier-coller sur Vinted, Leboncoin ou ailleurs.</p>
+  <a class="btn" href="#creer">Créer mon annonce</a>
+  <p class="trust">Gratuit, sans compte. Pas d'IA : des modèles de texte et des règles de prix, calculés sur ton téléphone.</p>
+  <div class="ex" role="img" aria-label="Exemple d'annonce générée">
+    <div><small>Exemple d'annonce</small><b>Veste en jean Levi's – Bleu – Taille M – Très bon état</b></div>
+    <span>35 €</span>
+  </div>
+</section>
+
+<section class="w gen" id="creer">
+  <h2>Ton annonce</h2>
+  <form id="form" class="card" autocomplete="off">
+    <label class="photo">
+      <input type="file" id="photo" accept="image/*">
+      <img class="pimg" alt="Aperçu de ta photo" hidden>
+      <span id="phtxt">+ Ajouter une photo</span>
+    </label>
+    <label class="f"><span>Nom du produit</span><input name="nom" required placeholder="Veste en jean" enterkeyhint="next"></label>
+    <div class="row">
+      <label class="f"><span>Marque</span><input name="marque" placeholder="Levi's" enterkeyhint="next"></label>
+      <label class="f"><span>Catégorie</span><select name="cat" id="cat"></select></label>
+    </div>
+    <div class="row">
+      <label class="f"><span>Taille</span><input name="taille" placeholder="M, 38, XL…" enterkeyhint="next"></label>
+      <label class="f"><span>Couleur</span><input name="couleur" placeholder="Bleu" enterkeyhint="done"></label>
+    </div>
+    <div class="f"><span>État</span><div class="chips" id="etat"></div></div>
+    <div class="f"><span>Plateforme</span><div class="chips" id="plat"></div></div>
+    <button class="btn full">Générer mon annonce</button>
+  </form>
+
+  <section class="card out" id="result" hidden>
+    <img class="pimg" alt="" hidden>
+    <div class="hd"><small>Prix choisi</small><b id="bigPrice"></b></div>
+    <div class="f"><div class="lbl"><span>Titre</span><button type="button" class="cp" data-t="#outTitle" data-m="Titre">Copier</button></div><textarea id="outTitle" rows="2"></textarea></div>
+    <button type="button" class="btn ghost" id="retitle">Autre titre</button>
+    <div class="f"><span>Prix indicatifs, touche pour choisir</span><div class="prices" id="prices"></div></div>
+    <div class="f"><div class="lbl"><span>Description</span><button type="button" class="cp" data-t="#outDesc" data-m="Description">Copier</button></div><textarea id="outDesc" rows="14"></textarea></div>
+    <button type="button" class="btn ghost" id="redesc">Autre description</button>
+    <p class="note">Les prix sont une estimation calculée localement selon la catégorie, la marque et l'état. Compare avec des annonces similaires avant de publier.</p>
+    <div class="bar">
+      <button type="button" class="btn" id="copy">Copier tout</button>
+      <button type="button" class="btn ghost" id="reset">Recommencer</button>
+    </div>
+  </section>
+</section>
+</main>
+
+<footer class="w foot">VENDSY écrit les annonces avec des modèles et des règles locales, sans IA. Ta photo et tes textes restent sur ton appareil. Seules les polices viennent de Google Fonts.</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
